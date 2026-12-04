@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabroom and Wiki Scraper</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main>
+
+    <h1>Tabroom and Wiki Scraper</h1>
+    <p>Search for historical competitor results.</p>
+
+    <form method="POST">
+        <label for="competitor">Competitor Name</label>
+
+        <input type="text"
+               id="competitor"
+               name="competitor"
+               value="{{ name }}"
+               placeholder="Enter competitor name">
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    {% if results %}
+
+        <h2>Search Results</h2>
+
+        <table>
+            <tr>
+                <th>Competitor</th>
+                <th>Tournament</th>
+                <th>Date</th>
+                <th>Placement</th>
+                <th>Speaker Points</th>
+            </tr>
+
+            {% for result in results %}
+            <tr>
+                <td>{{ result.competitor }}</td>
+                <td>{{ result.tournament }}</td>
+                <td>{{ result.tournament_date }}</td>
+                <td>{{ result.placement }}</td>
+                <td>{{ result.speaker_points }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+    <p><small>Fictional sample data for testing.</small></p>
+
+</main>
+
+</body>
+</html>
